@@ -1,6 +1,6 @@
 Example settings
 ```csharp
-    public class CustomSettings : SettingsBase<MercenarySettings>
+    public class CustomSettings : SettingsBase<CustomSettings >
     {
         // Your mod name in human readable format, e.g. "Limited Mercenary Contract"
         public override string ModName => "Your Mod Name";
