@@ -1,14 +1,17 @@
 Example settings
 ```csharp
-    public class MercenarySettings : SettingsBase<MercenarySettings>
+    public class CustomSettings : SettingsBase<MercenarySettings>
     {
-        public override string ModName => "Limited Mercenary Contract";
-        public override string ModuleFolderName => "Aragas.MercenaryContract";
+        // Your mod name in human readable format, e.g. "Limited Mercenary Contract"
+        public override string ModName => "Your Mod Name";
+        // The name of the folder within which the settings will be saved, e.g. "Aragas.MercenaryContract"
+        public override string ModuleFolderName => "Name_of_Folder_Used_for_Saving_Settings";
 
+        // I recommend to use format "INTERNALMODNAME_v1", e.g. "Aragas.MercenaryContract_v1"
         [XmlElement]
         public override string ID { get; set; } = "Aragas.MercenaryContract_v1";
 
-
+        // Actual configuration definition
         [XmlElement]
         [SettingProperty("Enabled", "")]
         [SettingPropertyGroup("General")]
