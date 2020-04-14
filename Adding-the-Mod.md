@@ -1,0 +1,3 @@
+You need to add ``Bannerlord.MBOptionScreen`` module in your [SubModule](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Editing-SubModule.xml) definition and add an implementation of [SettingsBase](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Settings-Definition-Example).  
+No additional steps are requird. The Module will find all existing SettingsBase implementation and show them.  
+You don't need to add the .xml files. They are embedded into the module itself and they will be injected into the game automatically.
