@@ -8,6 +8,7 @@ Example settings
         public override string ModuleFolderName => "Name_of_Folder_Used_for_Saving_Settings";
 
         // I recommend to use format "INTERNALMODNAME_v1", e.g. "Aragas.MercenaryContract_v1"
+        // You SHOULD change the version if you change the setting class in a non backwards-compatible way
         [XmlElement]
         public override string ID { get; set; } = "Aragas.MercenaryContract_v1";
 
