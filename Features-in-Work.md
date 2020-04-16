@@ -1,0 +1,1 @@
+* Ability to specify if an option requires the game to restart if it was changed. While the boolen is already added, the implementation is not.
