@@ -1,0 +1,1 @@
+* [Detailed Character Creation](https://www.nexusmods.com/mountandblade2bannerlord/mods/118) [(GitHub)](https://github.com/PoPoWanObi/CharacterCreation)
