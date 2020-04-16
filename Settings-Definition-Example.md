@@ -1,6 +1,6 @@
 Example settings
 ```csharp
-    public class CustomSettings : SettingsBase<CustomSettings>
+    public class CustomSettings : AttributeSettings<CustomSettings>
     {        
         // I recommend to use format "INTERNALMODNAME_v1", e.g. "Aragas.MercenaryContract_v1"
         // You SHOULD change the version if you change the setting class in a non backwards-compatible way
