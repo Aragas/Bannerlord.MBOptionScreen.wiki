@@ -11,8 +11,9 @@ If some mod was broken because an old version of ``Bannerlord.MBOptionScreen``, 
 Another major feature is that ``Bannerlord.MBOptionScreen`` ensures that it will be initialized only once, no matter how much modules reference it or includes it within them. And only the latest implementations that are compatible with the game version will be used.  
 
 ## Easy to use  
-``Bannerlord.MBOptionScreen`` does not require anything from the modder except of the implementation of a ``SettingsBase`` class.  
-It will discover every implementation of a ``SettingsBase`` itself, via reflection and initiate it.
+* ``Bannerlord.MBOptionScreen`` does not require anything from the modder except of the implementation of a ``SettingsBase`` class.  
+It will discover every implementation of a ``SettingsBase`` itself, via reflection and initiate it.  
+* You also don't need to include any additional .xml files like brushes and prefabs. They are embed into the assembly and will inject themselves into the game during the initialization phase.
 
 ## In-game option  
 The mod add an entry to the in-game escape menu to access the ``Mod Options`` menu inside the campaign!
