@@ -33,3 +33,5 @@ Check [this page for](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/A
         public int VassalMultiplier { get; set; } = 2;
     }
 ```
+
+To get the loaded setting is your mod, use a static property ``CustomSettings.Instance``
