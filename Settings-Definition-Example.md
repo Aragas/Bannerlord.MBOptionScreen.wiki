@@ -1,4 +1,5 @@
 Example settings
+Check [this page for](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attributes) too.
 ```csharp
     public class CustomSettings : AttributeSettings<CustomSettings>
     {        
