@@ -1,5 +1,4 @@
 * [Comparing to ModLib](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Comparing-to-ModLib)
-* [Licensing](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Licensing)
 * [Installation](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Installation)
   * [Editing SubModule.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Editing-SubModule.xml)
   * [Settings Definition Example](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Settings-Definition-Example)
