@@ -18,4 +18,8 @@ It will discover every implementation of a ``SettingsBase`` itself, via reflecti
 ## In-game option  
 The mod add an entry to the in-game escape menu to access the ``Mod Options`` menu inside the campaign!
 
+## Backwards-compatibility
+``Bannerlord.MBOptionScreen`` supports settings from ``ModLib``.  
+By default, the original ``ModLib`` menu option is replaced with ``Bannerlord.MBOptionScreen``. This can be disabled in options.
+
 To be continued
