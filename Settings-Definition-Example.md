@@ -32,8 +32,8 @@ Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attri
         [SettingPropertyGroup("Multipliers")]
         public int VassalMultiplier { get; set; } = 2;
 
-		// Configuration definition with the v2 API
-		[SettingPropertyBool(displayName: "Test Bool",order: -1, requireRestart: false, hintText: "This is a v2 bool value definition")]
+	// Configuration definition with the v2 API
+        [SettingPropertyBool(displayName: "Test Bool",order: -1, requireRestart: false, hintText: "This is a v2 bool value definition")]
         [SettingPropertyGroup("v2 Test")]
         public bool TestBool { get; set; } = true;
 
@@ -48,4 +48,5 @@ Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attri
 ```
 
 To get the loaded setting in your mod, use the static property ``CustomSettings.Instance``.
-To understand the formatting take a look at this page for information and examples (the ToString() versions): https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings
+
+To understand the formatting take a look at [this](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings) page for information and examples (specifically the ToString version). 
