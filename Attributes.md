@@ -37,7 +37,7 @@ public string SettingVariableName { get; set; } = "The textbox data is here";
 ```
 
 
-With v2 of the API, there's multiple types of setting properties to make using them less confusing to use and the settings can also be ordered by indexing them. It's also possible to format the display of the numerical values for the int and float sliders.
+With v2 of the API, there's multiple types of setting properties to make using them less confusing, and the settings can also be ordered by indexing them. It's also possible to format the display of the numerical values for the int and float sliders.
 #### Bool
 ```csharp
 [SettingPropertyBool(displayName: "Setting Name", order: 0, requireRestart: false, hintText: "Setting explanation.")]
