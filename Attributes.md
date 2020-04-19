@@ -1,36 +1,71 @@
-Each property you wish to show should be marked with ``SettingProperty`` attribute.
-You can additionaly enable grouping by adding  ``SettingPropertyGroup`` attribute. ``'/'`` is used as the default separator.  
+Each setting you want to add to the menu has to be marked with an attribute.
+You can additionaly group settings by adding the ``SettingPropertyGroup`` attribute. ``'/'`` is used as the default separator.  
+
 Right now, the mod provides these types in the setting menu:
 * Bool
 * Int
 * Float
 * String
 
-``SettingProperty``has multiple constructors, each designed for the specific value it represents.
+With v1 of the API, ``SettingProperty`` has multiple constructors, each designed for the specific value it represents.
 #### Bool
 ```csharp
-        [SettingProperty("Enable Crash Error Reporting", false, "When enabled, shows a message box showing the cause of a crash.")]
-        [SettingPropertyGroup("Debugging")]
-        public bool DebugMode { get; set; } = true;
+        [SettingProperty(displayName: "Setting Name", requireRestart: false, hintText: "Setting explanation.")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public bool SettingVariableName { get; set; } = true;
 ```
 
 #### Int
 ```csharp
-        [SettingProperty("Test Property 3", 0, 10, true, "")]
-        [SettingPropertyGroup("Debugging/Test Group/Test Group 3")]
-        public int TestProperty3 { get; set; } = 2;
+        [SettingProperty(displayName: "Setting Name", minValue: 0, maxValue: 10, editableMinValue: 0, editableMaxValue: 100, requireRestart: false, hintText: "Setting explanation.")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public int SettingVariableName { get; set; } = 5;
 ```
 
 #### Float
 ```csharp
-        [SettingProperty("Test Property 4", 0f, 0.5f, 0f, 100f, false, "")]
-        [SettingPropertyGroup("Debugging/Test Group/Test Group 2")]
-        public float TestProperty4 { get; set; } = 0.2f;
+        [SettingProperty(displayName: "Setting Name", minValue: 0f, maxValue: 0.5f, editableMinValue: 0f, editableMaxValue: 1f, requireRestart: false, hintText: "Setting explanation.")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public float SettingVariableName { get; set; } = 0.2f;
 ```
 
 #### String
 ```csharp
-        [SettingProperty("Test Property 6", true, "")]
-        [SettingPropertyGroup("Debugging/Test Group/Test Group 3")]
-        public string TestProperty6 { get; set; } = "";
+        [SettingProperty(displayName: "Setting Name", requireRestart: false, hintText: "Setting explanation.")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public string SettingVariableName { get; set; } = "The textbox data is here";
 ```
+
+With v2 of the API, there's multiple types of setting properties to make using them less confusing to use and the settings can also be ordered by indexing them. It's also possible to format the display of the numerical values for the int and float sliders.
+#### Bool
+```csharp
+        [SettingPropertyBool(displayName: "Setting Name", order: 0, requireRestart: false, hintText: "Setting explanation.")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public bool SettingVariableName { get; set; } = true;
+```
+
+#### Int
+```csharp
+		// Value is displayed as "X Denars"
+        [SettingPropertyInteger(displayName: "Setting Name", minValue: 0, maxValue: 100, order: 1, requireRestart: false, hintText: "Setting explanation.", valueFormat: "0 Denars")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public int SettingVariableName { get; set; } = 25;
+```
+
+#### Float
+```csharp
+		// Value is displayed as a percentage
+        [SettingPropertyFloatingInteger(displayName: "Setting Name", minValue: 0f, maxValue: 1f, order: 2, requireRestart: false, hintText: "Setting explanation.", valueFormat: "#0%")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public bool SettingVariableName { get; set; } = 0.75;
+```
+
+#### String
+```csharp
+		// Value is displayed as a percentage
+        [SettingPropertyText(displayName: "Setting Name", order: 3, requireRestart: false, hintText: "Setting Explanation")]
+        [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
+        public string SettingVariableName { get; set; } = "The textbox data is here";
+```
+
+To understand how to format the strings take a look at [this](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings) page for information and examples (specifically the ToString version).
