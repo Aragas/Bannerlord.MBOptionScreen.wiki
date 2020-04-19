@@ -1,5 +1,5 @@
 Example settings.  
-Check [this page for](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attributes) too.
+Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attributes) for specific information on the attributes.
 ```csharp
     public class CustomSettings : AttributeSettings<CustomSettings>
     {        
@@ -11,7 +11,7 @@ Check [this page for](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/A
         // The name of the folder within which the settings will be saved, e.g. "Aragas.MercenaryContract"
         public override string ModuleFolderName => "Name_of_Folder_Used_for_Saving_Settings";
 
-        // Actual configuration definition
+        // Actual configuration definition with the v1 API
         [SettingProperty("Enabled", "")]
         [SettingPropertyGroup("General")]
         public bool Enabled { get; set; } = true;
@@ -31,7 +31,21 @@ Check [this page for](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/A
         [SettingProperty("Vassal Multiplier", 1, 4, "Relationship multiplier when Hero is a vassal.")]
         [SettingPropertyGroup("Multipliers")]
         public int VassalMultiplier { get; set; } = 2;
+
+		// Configuration definition with the v2 API
+		[SettingPropertyBool(displayName: "Test Bool",order: -1, requireRestart: false, hintText: "This is a v2 bool value definition")]
+        [SettingPropertyGroup("v2 Test")]
+        public bool TestBool { get; set; } = true;
+
+        [SettingPropertyFloatingInteger(displayName: "Test Float", minValue: 0f, maxValue: 1f, requireRestart: false, hintText: "A v2 float definition formatted to a percentage display", valueFormat: "#0%")]
+        [SettingPropertyGroup("v2 Test")]
+        public float TestFloat { get; set; } = 0.5f;
+		
+        [SettingPropertyInteger(displayName: "Test Int", minValue: 0, maxValue: 50, requireRestart: false, hintText: "A v2 float definition with 'Denars' appended to the value", valueFormat: "0 Denars")]
+        [SettingPropertyGroup("v2 Test")]
+        public int TestInt { get; set; } = 20f;
     }
 ```
 
-To get the loaded setting is your mod, use a static property ``CustomSettings.Instance``
+To get the loaded setting in your mod, use the static property ``CustomSettings.Instance``.
+To understand the formatting take a look at this page for information and examples (the ToString() versions): https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings
