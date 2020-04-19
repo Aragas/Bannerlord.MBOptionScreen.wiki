@@ -21,5 +21,9 @@ The mod add an entry to the in-game escape menu to access the ``Mod Options`` me
 ## Backwards-compatibility
 ``Bannerlord.MBOptionScreen`` supports settings from ``ModLib``.  
 By default, the original ``ModLib`` menu option is replaced with ``Bannerlord.MBOptionScreen``. This can be disabled in options.
+It also provides a stub ModLib.dll file to make ``Bannerlord.MBOptionScreen`` work even if ``ModLib`` is not present.
+
+## Localization
+Supports TW way of localizing text.
 
 To be continued
