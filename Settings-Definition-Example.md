@@ -33,17 +33,21 @@ Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attri
         public int VassalMultiplier { get; set; } = 2;
 
 	// Configuration definition with the v2 API
-        [SettingPropertyBool(displayName: "Test Bool",order: -1, requireRestart: false, hintText: "This is a v2 bool value definition")]
+        [SettingPropertyBool(displayName: "Test Bool", order: -1, requireRestart: false, hintText: "This is a v2 bool value definition")]
         [SettingPropertyGroup("v2 Test")]
         public bool TestBool { get; set; } = true;
 
         [SettingPropertyFloatingInteger(displayName: "Test Float", minValue: 0f, maxValue: 1f, requireRestart: false, hintText: "A v2 float definition formatted to a percentage display", valueFormat: "#0%")]
         [SettingPropertyGroup("v2 Test")]
         public float TestFloat { get; set; } = 0.5f;
-		
+
         [SettingPropertyInteger(displayName: "Test Int", minValue: 0, maxValue: 50, requireRestart: false, hintText: "A v2 float definition with 'Denars' appended to the value", valueFormat: "0 Denars")]
         [SettingPropertyGroup("v2 Test")]
-        public int TestInt { get; set; } = 20f;
+        public int TestInt { get; set; } = 20;
+
+        [SettingPropertyText(displayName: "Test Text", order: -1, requireRestart: false, hintText: "A v2 textbox definition")]
+        [SettingPropertyGroup("v2 Test")]
+        public string TestText { get; set; } = "Test";
     }
 ```
 
