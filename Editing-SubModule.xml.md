@@ -45,6 +45,6 @@ And they should look like this:
   </SubModules>
 ```
 
-Remember after you compile your mod, there is supposed to be an MBOptionScreen.dll inside the `Win64_Shipping_Client` folder of your module.
+Remember after you compile your mod, there is supposed to be an `MBOptionScreen.dll` inside the `Win64_Shipping_Client` folder of your module.
 
 In this way, the Bannerlord launcher should load your module with MBOptionScreen without any problems.
