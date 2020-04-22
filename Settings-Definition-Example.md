@@ -55,3 +55,8 @@ Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attri
 To get the loaded setting in your mod, use the static property ``CustomSettings.Instance``.
 
 To understand how to format the strings take a look at [this](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings) page for information and examples (specifically the ToString version). 
+
+Different than ModLib, You don't have to do anything except for implementing your own custom setting class.
+
+MBOptionScreen will automatically scan any derived classes of `AttributeSetting` class.
+
