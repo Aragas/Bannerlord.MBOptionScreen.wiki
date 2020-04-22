@@ -12,6 +12,7 @@ Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attri
         public override string ModuleFolderName => "Name_of_Folder_Used_for_Saving_Settings";
 
         // Actual configuration definition with the v1 API
+        // v2 API is highly recommended and v1 API is annotated obsolete in latest version (This line add by SaulHE)
         [SettingProperty("Enabled", "")]
         [SettingPropertyGroup("General")]
         public bool Enabled { get; set; } = true;
