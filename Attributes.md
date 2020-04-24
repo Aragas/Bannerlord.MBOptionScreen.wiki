@@ -74,7 +74,8 @@ public bool SettingVariableName { get; set; } = 0.75;
 [SettingPropertyGroup("Main Group Name/Nested Group Name/Second Nested Group Name")]
 public string SettingVariableName { get; set; } = "The textbox data is here";
 ```
-
+To understand how to format the strings take a look at [this](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings) page for information and examples (specifically the ToString version).
+  
 #### Dropdown
 ```csharp
 [SettingPropertyDropdown("Setting Name", 0)]
@@ -103,5 +104,3 @@ public class CustomObject
     public override string ToString() => _value;
 }
 ```
-
-To understand how to format the strings take a look at [this](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings) page for information and examples (specifically the ToString version).
