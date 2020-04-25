@@ -3,3 +3,4 @@
   * [Editing SubModule.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Editing-SubModule.xml)
   * [Settings Definition Example](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Settings-Definition-Example)
 * [Project Example](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Project-Example)
+* [Migrating to v2](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Migrating-to-v2)
