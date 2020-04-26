@@ -37,7 +37,7 @@ And they should look like this:
     </SubModule>
     <SubModule>
       <Name value="MBOptionScreen" />
-      <DLLName value="MBOptionScreen.dll" />
+      <DLLName value="MBOptionScreen.v2.0.4.dll" />
       <SubModuleClassType value="MBOptionScreen.MBOptionScreenSubModule" />
       <Tags>
         <Tag key="DedicatedServerType" value="none" />
@@ -47,6 +47,6 @@ And they should look like this:
   </SubModules>
 ```
 
-Remember after you compile your mod, there is supposed to be an `MBOptionScreen.dll` inside the `Win64_Shipping_Client` folder of your module.
+Remember after you compile your mod, there is supposed to be an `MBOptionScreen.v%VERSION%.dll` inside the `Win64_Shipping_Client` folder of your module.
 
 In this way, the Bannerlord launcher should load your module with MBOptionScreen without any problems.
