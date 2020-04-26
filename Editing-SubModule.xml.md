@@ -2,7 +2,7 @@ For the options to work, you should include the additional SubModule that ``Bann
 ```xml
     <SubModule>
       <Name value="MBOptionScreen" />
-      <DLLName value="MBOptionScreen.dll" />
+      <DLLName value="MBOptionScreen.v2.0.4.dll" />
       <SubModuleClassType value="MBOptionScreen.MBOptionScreenSubModule" />
       <Tags>
         <Tag key="DedicatedServerType" value="none" />
@@ -10,6 +10,8 @@ For the options to work, you should include the additional SubModule that ``Bann
       </Tags>
     </SubModule>
 ```
+* You need to reference a specific assembly version. For example, if you are integrating v2.0.4, be sure that the .dll name is ``MBOptionScreen.v2.0.4.dll``.  
+The reason for this is that the game might have multiple mods with integrated MBOptionScreen. If the library name is the same one (MBOptionScreen.dll), only one version would be used. It could be a lower version, which will break mods depending on a higher version. By specifying the library version, every ``MBOptionScreen`` library will be loaded. While this will take a little more more resources, we can guarantee that ``MBOptionScreen`` will always find the latest interface implementations that are compatible with the game version.
 
 In conclusion, let's say you are making a mod Aragas.MercenaryContract.
 
