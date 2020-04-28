@@ -1,7 +1,7 @@
 For the options to work, you should include the additional SubModule that ``Bannerlord.MBOptionScreen`` provides
 ```xml
     <SubModule>
-      <Name value="MBOptionScreen" />
+      <Name value="YOURMODNAME.MBOptionScreen" />
       <DLLName value="MBOptionScreen.v2.0.4.dll" />
       <SubModuleClassType value="MBOptionScreen.MBOptionScreenSubModule" />
       <Tags>
