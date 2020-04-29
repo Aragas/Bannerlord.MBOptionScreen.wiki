@@ -2,8 +2,8 @@ For the options to work, you should include the additional SubModule that ``Bann
 ```xml
     <SubModule>
       <Name value="MBOptionScreen" />
-      <DLLName value="MBOptionScreen.v2.0.4.dll" />
-      <SubModuleClassType value="MBOptionScreen.MBOptionScreenSubModule" />
+      <DLLName value="MBOptionScreen.v2.0.10.dll" />
+      <SubModuleClassType value="MBOptionScreen.MBOptionScreenSubModuleV2010" />
       <Tags>
         <Tag key="DedicatedServerType" value="none" />
         <Tag key="IsNoRenderModeElement" value="false" />
