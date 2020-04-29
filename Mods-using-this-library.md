@@ -18,6 +18,7 @@
 * [Garrison Improvements - Prisoners recruit to garrison and more training xp](https://www.nexusmods.com/mountandblade2bannerlord/mods/652)
 * [Mixed Gender Companions](https://www.nexusmods.com/mountandblade2bannerlord/mods/1064)
 * [Fluid Attacking](https://www.nexusmods.com/mountandblade2bannerlord/mods/668)
+* [Fluid Combat Overhaul](https://www.nexusmods.com/mountandblade2bannerlord/mods/794)
 * [Neated's NPCs Upgrade Equipment](https://www.nexusmods.com/mountandblade2bannerlord/mods/497)
 * [Real Spacetime Continuum Mod](https://www.nexusmods.com/mountandblade2bannerlord/mods/980)
 * [I'm Tired](https://www.nexusmods.com/mountandblade2bannerlord/mods/365)
