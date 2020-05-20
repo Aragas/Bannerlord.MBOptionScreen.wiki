@@ -1,0 +1,126 @@
+# Table of contents
+1. [Overview](#overview)
+2. [Supported API](#supported_api)
+3. [Using with your mods](#using)
+4. [Settings Types](#settings_types)
+5. [Settings Formats](#settings_formats)
+6. [IRef](#iref)
+7. [Settings Example](#settings_example)
+    1. [Attribute API](#example_attribute_api)
+    2. [Fluent API](#example_fluent_api)
+
+## Overview <a name="overview"></a>
+MCMv3 consists of three core libraries:
+* **MCMv3** - abstraction layer. Includes v1/v2 Attribute API and a Fluent Builder API that allows to define settings at runtime.
+* **MCMv3.Implementation** - common implementations.
+* **MCMv3.UI** - GauntletUI implementations.
+  
+MCMv3 also provides compatibility layers for other mods:
+* **MCMv3.Implementation.MBO** - MBO/MCM v1 and v2.  
+* **MCMv3.Implementation.ModLib** - ModLib, pre 1.3 and post 1.3.  
+
+Both compatibility layers replace the original libraries to ensure maximum compatibility with MCMv3.
+
+## Supported API <a name="supported_api"></a>
+MCMv3 support 5 API sets:
+* **MCMv3** - main API.
+* **MBOv1** - MBOptionScreen v1.1.15 (Requires **MCM.Implementation.MBO**)
+* **MBO**/**MCMv2** - v2.0.4-v2.0.11 (Requires **MCM.Implementation.MBO**)
+* **ModLibV1** - v1.0.0-v1.0.2       (Requires **MCM.Implementation.ModLib**)
+* **ModLibV13** - v1.3.0-v1.4.0      (Requires **MCM.Implementation.ModLib**)
+
+## Using with your mods <a name="using"></a>
+You have two options as to how to use MCMv3:
+* Integrate MCMv3 into your mod by using NuGet packet **MCM.Integrated**
+* Directly depend on the Nexus standalone mod and use NuGet packet **MCM.Abstractions**
+
+By integrating MCMv3 you won't need to depend on the Nexus standalone package. It will be loaded with your mod and should pick up the settings from your mod and any other mod that uses MCMv3. ModLib and MBO/MCM compatibility will not be provided.  
+  
+By depending on the standalone module the experience is basically the same as to ModLib. You only use the MCMv3 abstraction layer and the Nexus standalone mod will ensure that your settings are displayed.
+
+## Types of settings <a name="settings_types"></a>
+As of now, Mod Option mods provided **_Global_** options that are shared across different games/saves.  
+MCMv3 introduces a second type of settings - **_PerCharacter_**, it will be unique for each character and will be shared across saves with the same character.
+
+## Included Settings Formats and implementing your own <a name="settings_formats"></a>
+**MCMv3.Implementation** provides ``json`` and ``xml`` file formats.  
+You can define your own file formats and take full control of how the settings are saved/loaded by implementing an interface that... implements ``ISettingsFormat`` and ``IDependency``.
+```csharp
+public interface IYamlSettingsFormat : ISettingsFormat, IDependency
+{
+
+}
+[Version("e1.0.0",  1)]
+internal class YamlSettingsFormat : IYamlSettingsFormat 
+{
+
+}
+```
+
+## IRef <a name="iref"></a>
+**IRef** is an interface that acts as a link to the actual values that classes like Fluent Builder uses.  
+MCMv3 has two implementations:
+* **PropertyRef** - links to an actual property (``PropertyRef(PropertyInfo propInfo, object instance)``).
+* **ProxyRef<T>**  - links to get/set actions **ProxyRef<T>** (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
+
+## Example of Settings definition <a name="settings_example"></a>
+### Attribute API <a name="example_attribute_api"></a>
+```csharp
+internal sealed class MCMUISettings : AttributeGlobalSettings<MCMUISettings> // AttributePerCharacterSettings<MCMUISettings>
+{
+    private bool _useStandardOptionScreen = false;
+
+    public override string Id => "MCMUI_v3";
+    public override string DisplayName => $"MCM UI Impl. {typeof(MCMUISettings).Assembly.GetName().Version.ToString(3)}";
+    public override string FolderName => "MCM";
+    public override string Format => "json";
+
+    [SettingPropertyBool("Use Standard Option Screen", Order = 1, RequireRestart = false, HintText = "Use standard Options screen instead of using an external.")]
+    [SettingPropertyGroup("General")]
+    public bool UseStandardOptionScreen
+    {
+        get => _useStandardOptionScreen;
+        set
+        {
+            if (_useStandardOptionScreen != value)
+            {
+                _useStandardOptionScreen = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+}
+```
+### Fluent API <a name="example_fluent_api"></a>
+```csharp
+bool _boolValue = false;
+int _intValue = 1;
+float _floatValue = 0f;
+string _stringValue = "";
+var builder = new DefaultSettingsBuilder("test_v1", "Test Fluent Settings")
+    .SetFormat("xml")
+    .SetFolderName("")
+    .SetSubFolder("")
+    .CreateGroup("Testing 1", groupBuilder => groupBuilder
+        .AddBool("Check Box", new ProxyRef<bool>(() => _boolValue, o => _boolValue = o), boolBuilder => boolBuilder
+            .SetHintText("Test")))
+    .CreateGroup("Testing 2", groupBuilder => groupBuilder
+        .AddInteger("Integer", 0, 10, new ProxyRef<int>(() => _intValue, o => _intValue = o), integerBuilder => integerBuilder
+            .SetHintText("Testing"))
+        .AddFloatingInteger("Floating Integer", 0, 10, new ProxyRef<float>(() => _floatValue, o => _floatValue = o), floatingBuilder => floatingBuilder
+            .SetRequireRestart(true)
+            .SetHintText("Test")))
+    .CreateGroup("Testing 3", groupBuilder => groupBuilder
+        .AddText("Test", new ProxyRef<string>(() => _stringValue, o => _stringValue = o), null));
+
+var globalSettings = builder.BuildAsGlobal();
+globalSettings.Register();
+globalSettings.Unregister();
+
+var perCharacterSettings = builder.BuildAsPerCharacter();
+perCharacterSettings.Register();
+perCharacterSettings.Unregister();
+```
+
+## Implementing your own compatibility layer
+TODO
