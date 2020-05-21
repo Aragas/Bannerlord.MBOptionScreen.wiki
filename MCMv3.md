@@ -5,7 +5,8 @@
 4. [Settings Types](#settings_types)
 5. [Settings Formats](#settings_formats)
 6. [IRef](#iref)
-7. [Settings Example](#settings_example)
+7. [Defining Settings](#settings_defining)
+8. [Settings Example](#settings_example)
     1. [Attribute API](#example_attribute_api)
     2. [Fluent API](#example_fluent_api)
 
@@ -62,6 +63,10 @@ internal class YamlSettingsFormat : IYamlSettingsFormat
 MCMv3 has two implementations:
 * **PropertyRef** - links to an actual property (``PropertyRef(PropertyInfo propInfo, object instance)``).
 * **ProxyRef<T>**  - links to get/set actions **ProxyRef<T>** (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
+
+## Defining Settings <a name="settings_defining"></a>
+* Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Attributes) for using the Attribute definition
+* Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Fluent-Builder) for using the Fluent Builder
 
 ## Example of Settings definition <a name="settings_example"></a>
 ### Attribute API <a name="example_attribute_api"></a>
