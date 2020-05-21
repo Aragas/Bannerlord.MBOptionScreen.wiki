@@ -62,7 +62,7 @@ internal class YamlSettingsFormat : IYamlSettingsFormat
 **IRef** is an interface that acts as a link to the actual values that classes like Fluent Builder uses.  
 MCMv3 has two implementations:
 * **PropertyRef** - links to an actual property (``PropertyRef(PropertyInfo propInfo, object instance)``).
-* **ProxyRef<T>**  - links to get/set actions **ProxyRef<T>** (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
+* **ProxyRef<T>**  - links to get/set actions (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
 
 ## Defining Settings <a name="settings_defining"></a>
 * Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Attributes) for using the Attribute definition
