@@ -5,9 +5,10 @@
 4. [Settings Types](#settings_types)
 5. [Settings Formats](#settings_formats)
 6. [Settings Presets](#settings_presets)
-7. [IRef](#iref)
-8. [Defining Settings](#settings_defining)
-9. [Settings Example](#settings_example)
+7. [INotifyPropertyChanged](#inotifypropertychanged)
+8. [IRef](#iref)
+9. [Defining Settings](#settings_defining)
+10. [Settings Example](#settings_example)
     1. [Attribute API](#example_attribute_api)
     2. [Fluent API](#example_fluent_api)
 
@@ -96,6 +97,13 @@ The Fluent Builder does not support Presets in v3, but it's a planned feature fo
 MCMv3 has two implementations:
 * **PropertyRef** - links to an actual property (``PropertyRef(PropertyInfo propInfo, object instance)``).
 * **ProxyRef<T>**  - links to get/set actions (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
+
+## INotifyPropertyChanged <a name="inotifypropertychanged"></a>
+The settings implement the INotifyPropertyChanged interface.  
+  
+MCM subscribes to it and will refresh the UI if any value has changed.  
+  
+MCM will also trigger PropertyChanged event when the setting are saved by providing ``BaseSettings.SaveTriggered`` constant with value ``SAVE_TRIGGERED``.  
 
 ## Defining Settings <a name="settings_defining"></a>
 * Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Attributes) for using the Attribute definition
