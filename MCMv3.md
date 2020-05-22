@@ -63,6 +63,7 @@ internal class YamlSettingsFormat : IYamlSettingsFormat
 
 ## Presets <a name="settings_presets"></a>
 The setting support custom presets!  
+![](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/dev/.github/resources/presets.png?raw=true)
    
 ### Attribute API
 The Attribute API based settings will provide a 'Default' preset that can be used to revert the options to their default values.  
@@ -106,6 +107,7 @@ MCMv3 has two implementations:
 * **ProxyRef<T>**  - links to get/set actions (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
 
 ## Defining Settings <a name="settings_defining"></a>
+![](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/dev/.github/resources/properties.png?raw=true)
 * Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Attributes) for using the Attribute definition
 * Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Fluent-Builder) for using the Fluent Builder
 
