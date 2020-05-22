@@ -18,7 +18,7 @@ MCMv3 consists of three core libraries:
 * **MCMv3.UI** - GauntletUI implementations.
   
 MCMv3 also provides compatibility layers for other mods:
-* **MCMv3.Implementation.MBO** - MBO/MCM v1 and v2.  
+* **MCMv3.Implementation.MBO** - MBOv1/MCMv2.  
 * **MCMv3.Implementation.ModLib** - ModLib, pre 1.3 and post 1.3.  
 
 Both compatibility layers replace the original libraries to ensure maximum compatibility with MCMv3.
