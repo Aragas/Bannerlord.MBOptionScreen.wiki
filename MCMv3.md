@@ -4,9 +4,10 @@
 3. [Using with your mods](#using)
 4. [Settings Types](#settings_types)
 5. [Settings Formats](#settings_formats)
-6. [IRef](#iref)
-7. [Defining Settings](#settings_defining)
-8. [Settings Example](#settings_example)
+6. [Settings Presets](#settings_presets)
+7. [IRef](#iref)
+8. [Defining Settings](#settings_defining)
+9. [Settings Example](#settings_example)
     1. [Attribute API](#example_attribute_api)
     2. [Fluent API](#example_fluent_api)
 
@@ -57,6 +58,37 @@ internal class YamlSettingsFormat : IYamlSettingsFormat
 
 }
 ```
+
+## Presets <a name="settings_presets"></a>
+The setting support custom presets!  
+   
+### Attribute API
+The Attribute API based settings will provide a 'Default' preset that can be used to revert the options to their default values.  
+To override the 'Default' preset or add your custom presets, override ``GetAvailablePresets()``, here's an example.
+```csharp
+public override IDictionary<string, Func<BaseSettings>> GetAvailablePresets()
+{
+    var basePresets = base.GetAvailablePresets();
+    basePresets.Add("Reverse", () => new CustomSettings()
+    {
+        Property1 = false,
+        Property2 = true
+    });
+    basePresets.Add("False", () => new CustomSettings()
+    {
+        Property1 = false,
+        Property2 = false
+    });
+    basePresets.Add("True", () => new CustomSettings()
+    {
+        Property1 = true,
+        Property2 = true
+    });
+    return basePresets;
+}
+``` 
+### Fluent API
+The Fluent Builder does not support Presets in v3, but it's a planned feature for v4!
 
 ## IRef <a name="iref"></a>
 **IRef** is an interface that acts as a link to the actual values that classes like Fluent Builder uses.  
