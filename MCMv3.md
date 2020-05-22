@@ -5,13 +5,14 @@
 4. [Settings Types](#settings_types)
 5. [Settings Formats](#settings_formats)
 6. [Settings Presets](#settings_presets)
-7. [INotifyPropertyChanged](#inotifypropertychanged)
-8. [IRef](#iref)
-9. [Defining Settings](#settings_defining)
-10. [Settings Example](#settings_example)
+7. [Settings Localization](#settings_localization)
+8. [INotifyPropertyChanged](#inotifypropertychanged)
+9. [IRef](#iref)
+10. [Defining Settings](#settings_defining)
+11. [Settings Example](#settings_example)
     1. [Attribute API](#example_attribute_api)
     2. [Fluent API](#example_fluent_api)
-11. [Translating MCM](#translating_mcm)
+12. [Translating MCM](#translating_mcm)
 
 ## Overview <a name="overview"></a>
 MCMv3 consists of three core libraries:
@@ -93,6 +94,14 @@ public override IDictionary<string, Func<BaseSettings>> GetAvailablePresets()
 ``` 
 ### Fluent API
 The Fluent Builder does not support Presets in v3, but it's a planned feature for v4!
+
+## Localization <a name="settings_localization"></a>
+### Attribute API
+Both property Name and HintText support game's localization system, this means that you can use such code
+```csharp
+[SettingPropertyBool("{=DvfsSDF}Property Sample", HintText = "{=DnfhFD}Sample Hint Text.")]
+[SettingPropertyGroup("{=JFgbsdg}Group Sample")]
+```
 
 ## INotifyPropertyChanged <a name="inotifypropertychanged"></a>
 The settings implement the INotifyPropertyChanged interface.  
