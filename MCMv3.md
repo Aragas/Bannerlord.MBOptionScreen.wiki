@@ -92,18 +92,18 @@ public override IDictionary<string, Func<BaseSettings>> GetAvailablePresets()
 ### Fluent API
 The Fluent Builder does not support Presets in v3, but it's a planned feature for v4!
 
-## IRef <a name="iref"></a>
-**IRef** is an interface that acts as a link to the actual values that classes like Fluent Builder uses.  
-MCMv3 has two implementations:
-* **PropertyRef** - links to an actual property (``PropertyRef(PropertyInfo propInfo, object instance)``).
-* **ProxyRef<T>**  - links to get/set actions (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
-
 ## INotifyPropertyChanged <a name="inotifypropertychanged"></a>
 The settings implement the INotifyPropertyChanged interface.  
   
 MCM subscribes to it and will refresh the UI if any value has changed.  
   
 MCM will also trigger PropertyChanged event when the setting are saved by providing ``BaseSettings.SaveTriggered`` constant with value ``SAVE_TRIGGERED``.  
+
+## IRef <a name="iref"></a>
+**IRef** is an interface that acts as a link to the actual values that classes like Fluent Builder uses.  
+MCMv3 has two implementations:
+* **PropertyRef** - links to an actual property (``PropertyRef(PropertyInfo propInfo, object instance)``).
+* **ProxyRef<T>**  - links to get/set actions (``ProxyRef(Func<T> getter, Action<T>? setter)``) that will set/return whatever you want.
 
 ## Defining Settings <a name="settings_defining"></a>
 * Check [this page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Attributes) for using the Attribute definition
