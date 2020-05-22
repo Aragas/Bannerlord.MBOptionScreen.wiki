@@ -11,6 +11,7 @@
 10. [Settings Example](#settings_example)
     1. [Attribute API](#example_attribute_api)
     2. [Fluent API](#example_fluent_api)
+11. [Translating MCM](#translating_mcm)
 
 ## Overview <a name="overview"></a>
 MCMv3 consists of three core libraries:
@@ -169,6 +170,15 @@ var perCharacterSettings = builder.BuildAsPerCharacter();
 perCharacterSettings.Register();
 perCharacterSettings.Unregister();
 ```
+
+## Translating MCM <a name="translating_mcm"></a>
+AVAILABLE IN 3.1.1!!  
+Just create a module and include in the module folder root folders ``ModuleData/Languages`` and include the translations of the following files:  
+* [std_MCM_Implementation.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/v3/std_MCM_Implementation.xml)  
+* [std_MCM_MBO.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/v3/std_MCM_MBO.xml)  
+* [std_MCM_ModLib.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/v3/std_MCM_ModLib.xml)  
+* [std_MCM_UI.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/v3/std_MCM_UI.xml)  
+The game will load them automatically!  
 
 ## Implementing your own compatibility layer
 TODO
