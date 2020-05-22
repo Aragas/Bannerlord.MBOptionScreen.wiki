@@ -69,7 +69,7 @@ To override the 'Default' preset or add your custom presets, override ``GetAvail
 ```csharp
 public override IDictionary<string, Func<BaseSettings>> GetAvailablePresets()
 {
-    var basePresets = base.GetAvailablePresets();
+    var basePresets = base.GetAvailablePresets(); // include the 'Default' preset that MCM provides
     basePresets.Add("Reverse", () => new CustomSettings()
     {
         Property1 = false,
