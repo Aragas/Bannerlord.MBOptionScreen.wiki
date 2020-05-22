@@ -42,6 +42,7 @@ By depending on the standalone module the experience is basically the same as to
 
 ## Types of settings <a name="settings_types"></a>
 As of now, Mod Option mods provided **_Global_** options that are shared across different games/saves.  
+  
 MCMv3 introduces a second type of settings - **_PerCharacter_**, it will be unique for each character and will be shared across saves with the same character.
 
 ## Included Settings Formats and implementing your own <a name="settings_formats"></a>
