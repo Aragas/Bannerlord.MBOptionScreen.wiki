@@ -13,6 +13,7 @@
     1. [Attribute API](#example_attribute_api)
     2. [Fluent API](#example_fluent_api)
 12. [Translating MCM](#translating_mcm)
+13. [Migrating to v3](#migrating_to_v3)
 
 ## Overview <a name="overview"></a>
 MCMv3 consists of three core libraries:
@@ -199,6 +200,30 @@ Just create a module and include in the module folder root folders ``ModuleData/
 * [std_MCM_ModLib.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/v3/std_MCM_ModLib.xml)  
 * [std_MCM_UI.xml](https://github.com/Aragas/Bannerlord.MBOptionScreen/blob/v3/std_MCM_UI.xml)  
 The game will load them automatically!  
+
+## Migrating to v3 <a name="migrating_to_v3"></a>
+### ModLib v1 (1.0.0-1.0.2) 
+* Namespace of ``SettingPropertyAttribute`` changed to ``MCM.Abstractions.Attributes.v1``  
+* ``SettingPropertyAttribute.EditableMinValue`` and ``SettingPropertyAttribute.EditableMaxValue `` were removed   
+* ``SettingPropertyAttribute.HintText`` is an attribute optional parameter  
+* MCM's ``SettingPropertyAttribute`` introduces new properties ``Order`` and ``RequireRestart``  
+* Namespace of ``SettingPropertyGroupAttribute`` changed to ``MCM.Abstractions.Attributes``  
+* ``SettingPropertyGroupAttribute.IsMainToggle`` is an attribute optional parameter  
+* ``ModLib.SettingsBase`` needs to be changed to ``MCM.Abstractions.Settings.Base.Global.AttributeGlobalSettings<T>``
+### ModLib v13 (1.3 and beyond)
+* Namespace of ``SettingPropertyAttribute`` changed to ``MCM.Abstractions.Attributes.v1``  
+* ``SettingPropertyAttribute.EditableMinValue`` and ``SettingPropertyAttribute.EditableMaxValue `` were removed   
+* ``SettingPropertyAttribute.HintText`` is an attribute optional parameter  
+* MCM's ``SettingPropertyAttribute`` introduces new properties ``Order`` and ``RequireRestart``  
+* Namespace of ``SettingPropertyGroupAttribute`` changed to ``MCM.Abstractions.Attributes`` 
+* ``SettingPropertyGroupAttribute.IsMainToggle`` is an attribute optional parameter   
+* ``ModLib.Definitions.SettingsBase`` needs to be changed to ``MCM.Abstractions.Settings.Base.Global.AttributeGlobalSettings<T>``
+### MBOv1 (MBO 1.0.15 or lower)
+* Attributes changed its namespace from ``MBOptionScreen.Attributes`` to ``MCM.Abstractions.Attributes``  
+* ``MBOptionScreen.Settings.AttributeSettings<T>`` needs to be changed to ``MCM.Abstractions.Settings.Base.Global.AttributeGlobalSettings<T>``
+### MCMv2 (MCM v2.0.10 or lower)
+* Attributes changed its namespace from ``MBOptionScreen.Attributes`` to ``MCM.Abstractions.Attributes``  
+* ``MBOptionScreen.Settings.AttributeSettings<T>`` needs to be changed to ``MCM.Abstractions.Settings.Base.Global.AttributeGlobalSettings<T>``  
 
 ## Implementing your own compatibility layer
 TODO
