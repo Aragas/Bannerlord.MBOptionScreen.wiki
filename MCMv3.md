@@ -40,6 +40,18 @@ You have two options as to how to use MCMv3:
 * Directly depend on the Nexus standalone mod and use NuGet packet **MCM.Abstractions**
 
 By integrating MCMv3 you won't need to depend on the Nexus standalone package. It will be loaded with your mod and should pick up the settings from your mod and any other mod that uses MCMv3. ModLib and MBO/MCM compatibility will not be provided.  
+You also need to include this to your SubModules.xml!
+```xml
+<SubModule>
+  <Name value="MCMv3 Integrated Loader"/>
+  <DLLName value="MCMv3.dll"/>
+  <SubModuleClassType value="MCM.IntegratedLoaderSubModule"/>
+  <Tags>
+    <Tag key="DedicatedServerType" value="none" />
+    <Tag key="IsNoRenderModeElement" value="false" />
+  </Tags>
+</SubModule>
+```
   
 By depending on the standalone module the experience is basically the same as to ModLib. You only use the MCMv3 abstraction layer and the Nexus standalone mod will ensure that your settings are displayed.
 
