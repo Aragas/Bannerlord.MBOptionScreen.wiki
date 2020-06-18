@@ -114,7 +114,11 @@ Both property Name and HintText support game's localization system, this means t
 ```csharp
 [SettingPropertyBool("{=DvfsSDF}Property Sample", HintText = "{=DnfhFD}Sample Hint Text.")]
 [SettingPropertyGroup("{=JFgbsdg}Group Sample")]
-```
+```  
+You also can use the localization system for nested groups!  
+```csharp
+[SettingPropertyGroup("{=JFgbsdg}Group Sample\{=GDgsdfj}Nested Group Sample")]
+```  
 
 ## INotifyPropertyChanged <a name="inotifypropertychanged"></a>
 The settings implement the INotifyPropertyChanged interface.  
