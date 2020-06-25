@@ -1,6 +1,9 @@
 **MCMv3**
 * [Main Page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3)
 ***
+**GitHub Actions**
+* [Environment Variables Used](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Environment-Variables-Used)
+***
 **MBOv1/MCMv2**
 * [Comparing to ModLib](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Comparing-to-ModLib)
 * [Installation](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Installation)
