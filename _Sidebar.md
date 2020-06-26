@@ -1,5 +1,6 @@
 **MCMv3**
 * [Main Page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3)
+* [For Contributors](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Setting-up-MCM-for-development)
 ***
 **GitHub Actions**
 * [Environment Variables Used](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Environment-Variables-Used)
