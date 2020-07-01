@@ -1,5 +1,7 @@
 **MCMv3**
 * [Main Page](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3)
+* [MCMv3 Attributes](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Attributes)
+* [MCMv3 Fluent Builder](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/MCMv3-Fluent-Builder)
 * [For Contributors](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Setting-up-MCM-for-development)
 ***
 **GitHub Actions**
