@@ -1,1 +1,1 @@
-You can check an example of usage of ``Bannerlord.MBOptionScreen`` in my other mod, [Aragas.MercenaryContract](https://github.com/Aragas/Aragas.MercenaryContract).
+The wiki has moved! Please check out the new [docs](https://mcm.bannerlord.aragas.org/articles/MCMv2/project-example.html)!
