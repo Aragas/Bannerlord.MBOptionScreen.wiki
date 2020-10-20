@@ -1,3 +1,1 @@
-* ``SettingProperty`` moved from ``MBOptionScreen.Attributes`` to ``MBOptionScreen.Attributes.v1``
-* SubModule.xml needs to be updated - change ``DLLName`` attribute from ``MBOptionScreen.dll`` to ``MBOptionScreen.v2.0.2.dll`` or the version you currently use. Basically, after each update of ``MBOptionScreen``, don't forget to change the numbers.
-* It's advised to switch to v2 API of property definition, more info [here](https://github.com/Aragas/Bannerlord.MBOptionScreen/wiki/Attributes)
+The wiki has moved! Please check out the new [docs](https://mcm.bannerlord.aragas.org/articles/MCMv2/migrating-to-v2.html)!
