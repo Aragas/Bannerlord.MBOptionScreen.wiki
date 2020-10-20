@@ -1,1 +1,1 @@
-Welcome to the Bannerlord.MBOptionScreen wiki!
+The wiki has moved! Please check out the new [docs](https://mcm.bannerlord.aragas.org/articles/index.html)!
